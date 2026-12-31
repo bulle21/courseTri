@@ -9,7 +9,7 @@ Des tris font la course, en C : deux programmes avec raylib, un dans le terminal
 | `courseTri-ncurses` | terminal | bulle, Shell, Hoare | C K&R |
 | `course-tris` | raylib | bulle, insertion, Hoare | C99 |
 
-![courseTri](captures/courseTri.png)
+![courseTri](captures/courseTri.gif)
 
 ![courseTri-ncurses](captures/courseTri-ncurses.png)
 
