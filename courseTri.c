@@ -2,7 +2,8 @@
 	courseTri.c : trois tris font la course avec les memes valeurs
 	bulle, Shell (Kernighan et Ritchie) et Hoare
 
-	ESPACE : nouvelle course	ECHAP : quitter
+	ESPACE : pause, ou nouvelle course quand les trois ont fini
+	ECHAP : quitter
 
 	Chaque tri est fait d'un coup, en notant ses pas (un pas = une
 	comparaison ou un echange). On rejoue ensuite les pas a l'ecran.
@@ -146,6 +147,16 @@ for(k = 0;k < NTRI;k ++)
 		}
 }
 
+static int	termine()
+{
+int	k;
+
+for(k = 0;k < NTRI;k ++)
+	if(joue[k] < npas[k])
+		return(0);
+return(1);
+}
+
 static void	dessine()
 {
 int	k,i,x,fini;
@@ -155,7 +166,8 @@ ClearBackground(RAYWHITE);
 for(k = 0;k < NTRI;k ++)	{
 	x = 13 + k * 262;
 	fini = (joue[k] == npas[k]);
-	DrawText(nom[k],x,20,20,fini ? DARKGREEN : DARKGRAY);
+	DrawText(nom[k],x + (N * 5 - MeasureText(nom[k],20)) / 2,20,20,
+		fini ? DARKGREEN : DARKGRAY);
 	for(i = 0;i < N;i ++)
 		DrawRectangle(x + i * 5,430 - tab[k][i] * 7,4,tab[k][i] * 7,
 			fini ? DARKGREEN : MAROON);
@@ -165,13 +177,20 @@ EndDrawing();
 
 int	main()
 {
+int	arret = 0;
+
 InitWindow(800,450,"Course de tris");
 SetTargetFPS(60);
 depart();
 while(!WindowShouldClose())	{
-	if(IsKeyPressed(KEY_SPACE))
-		depart();
-	avance();
+	if(IsKeyPressed(KEY_SPACE))	{
+		if(termine())
+			depart();
+		else
+			arret = !arret;
+		}
+	if(!arret)
+		avance();
 	dessine();
 	}
 CloseWindow();

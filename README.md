@@ -6,7 +6,7 @@
 
 Trois tris font la course sur les mêmes 50 valeurs, mélangées au hasard : bulle, Shell et Hoare (tri rapide). Chaque comparaison et chaque échange compte pour un pas, et les trois avancent au même rythme. Un tri passe au vert quand il a fini.
 
-- **Espace** : nouvelle course
+- **Espace** : pause, ou nouvelle course quand les trois ont fini
 - **Échap** : quitter
 
 Le tri Shell vient du livre de Brian Kernighan et Dennis Ritchie, *Le langage C*. Le programme est écrit en C dans le style de la première édition (K&R).
@@ -32,7 +32,7 @@ Sous Linux, il faut aussi les fichiers de développement de X11 et d'OpenGL.
 
 Three sorts race on the same 50 shuffled values: bubble, Shell and Hoare (quicksort). Each comparison and each swap counts as one step, and all three move at the same pace. A sort turns green when it is done.
 
-- **Space**: new race
+- **Space**: pause, or new race once all three are done
 - **Esc**: quit
 
 The Shell sort comes from *The C Programming Language* by Brian Kernighan and Dennis Ritchie. The program is written in the C style of its first edition (K&R).
