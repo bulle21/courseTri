@@ -11,7 +11,7 @@ Des tris font la course, en C : deux programmes avec raylib, un dans le terminal
 
 ![courseTri](captures/courseTri.gif)
 
-![courseTri-ncurses](captures/courseTri-ncurses.png)
+![courseTri-ncurses](captures/courseTri-ncurses.gif)
 
 ![course-tris](captures/course-tris.png)
 
