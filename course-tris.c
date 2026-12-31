@@ -61,6 +61,7 @@ int main(void)
     const int screenWidth = 800;
     const int screenHeight = 450;
 
+    SetConfigFlags(FLAG_WINDOW_HIGHDPI);   // Full window on HiDPI/Retina displays
     InitWindow(screenWidth, screenHeight, "raylib [shapes] example - sorting algorithms");
 
     static Sort sorts[SORT_COUNT] = { 0 };

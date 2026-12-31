@@ -179,6 +179,7 @@ int	main()
 {
 int	arret = 0;
 
+SetConfigFlags(FLAG_WINDOW_HIGHDPI);	/* toute la fenetre sur un ecran Retina */
 InitWindow(800,450,"Course de tris");
 SetTargetFPS(60);
 depart();
