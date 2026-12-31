@@ -19,6 +19,7 @@
 #define DELAI	30		/* millisecondes entre deux pas */
 #define LARG	80		/* taille minimale du terminal */
 #define HAUT	24
+#define VERT	(N + 1)		/* numero de couleur du nom, quand c'est trie */
 
 static int	tab[NTRI][N];		/* un tableau par tri */
 static int	pasi[NTRI][MAXPAS];	/* les pas notes : on echange i et j */
@@ -26,6 +27,12 @@ static int	pasj[NTRI][MAXPAS];	/* (i = j pour une comparaison) */
 static int	npas[NTRI];		/* nombre de pas notes */
 static int	joue[NTRI];		/* nombre de pas deja rejoues */
 static int	cour;			/* tri en train d'etre note */
+
+/* une couleur par valeur, du rouge au violet */
+static int	arc[N] = { 196,202,208,214,220,226,190,118,82,46,
+			47,49,51,45,39,33,27,57,93,165 };	/* 256 couleurs */
+static int	simple[6] = { COLOR_RED,COLOR_YELLOW,COLOR_GREEN,
+			COLOR_CYAN,COLOR_BLUE,COLOR_MAGENTA };	/* 8 couleurs */
 
 static void	noter(i,j)
 int i,j;
@@ -166,19 +173,24 @@ return(1);
 static void	dessine(arret)
 int arret;
 {
-int	k,i,y,x,fini,trait;
+int	k,i,y,x,nomtrait,trait;
 
 erase();
 for(k = 0;k < NTRI;k ++)	{
 	x = 4 + k * 26;
-	fini = (joue[k] == npas[k]);
-	trait = has_colors() ? COLOR_PAIR(fini ? 2 : 1) : A_REVERSE;
+	nomtrait = A_BOLD;
+	if(joue[k] == npas[k] && has_colors())
+		nomtrait |= COLOR_PAIR(VERT);
+	attron(nomtrait);
 	mvaddstr(0,x + (N - 5) / 2,nom[k]);		/* 5 lettres */
-	attron(trait);
-	for(i = 0;i < N;i ++)
+	attroff(nomtrait);
+	for(i = 0;i < N;i ++)	{
+		trait = has_colors() ? COLOR_PAIR(tab[k][i]) : A_REVERSE;
+		attron(trait);
 		for(y = 0;y < tab[k][i];y ++)
 			mvaddch(HAUT - 3 - y,x + i,' ');
-	attroff(trait);
+		attroff(trait);
+		}
 	}
 if(termine())
 	mvaddstr(HAUT - 1,4,"ESPACE : nouvelle course   Q : quitter");
@@ -191,7 +203,7 @@ refresh();
 
 int	main()
 {
-int	c,arret = 0;
+int	i,c,arret = 0;
 
 srand((unsigned) time((time_t *) 0));
 initscr();
@@ -206,8 +218,10 @@ curs_set(0);
 timeout(DELAI);				/* getch() attend DELAI, pas plus */
 if(has_colors())	{
 	start_color();
-	init_pair(1,COLOR_WHITE,COLOR_RED);
-	init_pair(2,COLOR_WHITE,COLOR_GREEN);
+	use_default_colors();		/* -1 : la couleur du terminal */
+	for(i = 0;i < N;i ++)
+		init_pair(i + 1,-1,COLORS >= 256 ? arc[i] : simple[i * 6 / N]);
+	init_pair(VERT,COLOR_GREEN,-1);
 	}
 depart();
 dessine(arret);
